@@ -24,6 +24,14 @@ Veterinaria class >> crearVeterinaria:unCuit [
 	^veterinaria.
 ]
 
+{ #category : 'aplicacion' }
+Veterinaria >> buscarClienteConMascota: unaMascota [
+|rta|
+
+rta := colClientes detect: [ :unCliente | unCliente recuperarCliente: unaMascota ] ifNone: [ nil ].
+^ rta
+]
+
 { #category : 'accessing' }
 Veterinaria >> cuit: anObject [
 

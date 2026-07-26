@@ -41,6 +41,14 @@ correo := unCorreo .
 colMascotas := OrderedCollection new.
 ]
 
+{ #category : 'aplicacion' }
+Cliente >> recuperarCliente: unaMascota [
+|rta|
+
+rta := colMascotas detect: [ :mascota | mascota verificarMascota: unaMascota ] ifNone: [ nil ] .
+^ (rta) ifNotNil: [ true ]
+]
+
 { #category : 'public - modifiers' }
 Cliente >> setCorreo: unCorreo [
 correo := unCorreo .

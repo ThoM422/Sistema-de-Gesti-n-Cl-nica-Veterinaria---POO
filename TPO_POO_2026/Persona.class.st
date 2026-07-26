@@ -49,7 +49,7 @@ domicilio := unDomicilio .
 ]
 
 { #category : 'aplicacion' }
-Persona >> recuperarCliente [
+Persona >> recuperarCliente: unaMascota [
 self subclassResponsibility .
 ]
 

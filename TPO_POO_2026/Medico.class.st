@@ -42,7 +42,7 @@ colMatriculas := OrderedCollection new .
 ]
 
 { #category : 'aplicacion' }
-Medico >> recuperarCliente [ 
+Medico >> recuperarCliente: unaMascota [
 ^ nil
 ]
 
