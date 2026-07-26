@@ -10,6 +10,15 @@ Class {
 	#package : 'TPO_POO_2026'
 }
 
+{ #category : 'constructor' }
+Farmacologico class >> crearCon: fecha yMotivo: unMotivo yEstado: unEstado yDosis: unaDosis yFrecuencia: unaFrecuencia yMedicamento: unMedicamento [
+
+|unTratFarmacologico|
+unTratFarmacologico := self crearCon: fecha motivo: unMotivo estado: unEstado.
+unTratFarmacologico inicializarTratFarmacologico: unaDosis frecuencia: unaFrecuencia medicamento: unMedicamento .
+^ unTratFarmacologico 
+]
+
 { #category : 'accessing' }
 Farmacologico >> dosis [
 

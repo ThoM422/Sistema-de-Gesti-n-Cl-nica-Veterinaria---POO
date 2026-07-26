@@ -14,15 +14,15 @@ Class {
 }
 
 { #category : 'initialize' }
-Tratamiento class >> crearTratamientoCon:unaFecha motivo:unMotivo estado:unEstado [
+Tratamiento class >> crearCon:unaFecha motivo:unMotivo estado:unEstado [
 	|unTratamiento|
 		unTratamiento := self new.
 		unTratamiento inicializarTratamiento:unaFecha  motivo:unMotivo  estado: unEstado.
 	^unTratamiento.
 ]
 
-{ #category : 'initialize' }
-Tratamiento class >> initialize [ 
+{ #category : 'initialization' }
+Tratamiento class >> iniciar [
 	CostoBase := 5000.
 ]
 
