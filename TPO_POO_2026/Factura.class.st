@@ -15,7 +15,7 @@ Class {
 }
 
 { #category : 'initialization' }
-Factura class >> crearFacturaCon:unaFecha diagnostico:unDiag montoTotal:unMonto cuitVet:cuit estadoPago:estado cliente:unCliente [
+Factura class >> crearCon:unaFecha diagnostico:unDiag montoTotal:unMonto cuitVet:cuit estadoPago:estado cliente:unCliente [
 	|unaFactura|
 		unaFactura := self new.
 		unaFactura inicializarFacturaCon:unaFecha  diagnostico:unDiag  montoTotal:unMonto  cuitVet:cuit  estadoPago:estado  cliente: unCliente.
