@@ -38,6 +38,23 @@ Veterinaria >> cuit: anObject [
 	cuit := anObject
 ]
 
+{ #category : 'operations' }
+Veterinaria >> generarFactura:unDiagnostico [
+	|existe hoy montoFinal mascota clienteAsociado unaFactura sePudo|
+		sePudo := false.
+		hoy := Date today.
+		existe := colFacturas detect:[:factura|factura verificarFactura: unDiagnostico.] ifNone:[nil].
+		(existe isEmpty) ifTrue:[
+				montoFinal := unDiagnostico calcularMontoFinal.
+				mascota := unDiagnostico getMascota.
+				clienteAsociado := self buscarClienteConMascota:mascota.
+				unaFactura := Factura crearCon:hoy  diagnostico:unDiagnostico  montoTotal:montoFinal  cuitVet:cuit  estadoPago:'Pendiente'  cliente:clienteAsociado.
+				colFacturas add:unaFactura.
+				sePudo := true.
+			].
+		^sePudo.
+]
+
 { #category : 'accessing' }
 Veterinaria >> getCuit [
 

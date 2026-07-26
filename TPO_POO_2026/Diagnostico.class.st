@@ -58,6 +58,11 @@ Diagnostico >> getFecha [
 ]
 
 { #category : 'accessing' }
+Diagnostico >> getId [ 
+	^id.
+]
+
+{ #category : 'accessing' }
 Diagnostico >> getMascota [
 
 	^ mascota
@@ -95,7 +100,7 @@ Diagnostico >> registrarTratamiento:unTratamiento [
 
 { #category : 'operations' }
 Diagnostico >> verificarDiagnostico:unDiagnostico [
-	^(id = unDiagnostico id).
+	^(id = unDiagnostico getId).
 ]
 
 { #category : 'accessing' }
