@@ -1,0 +1,52 @@
+Class {
+	#name : 'Cliente',
+	#superclass : 'Persona',
+	#instVars : [
+		'telContacto',
+		'correo',
+		'colMascotas'
+	],
+	#category : 'TPO_POO_2026',
+	#package : 'TPO_POO_2026'
+}
+
+{ #category : 'constructor' }
+Cliente class >> crearConDocumento: nroDocumento yNombre: unNombre yApellido: unApellido yDomicilio: unDomicilio yTelContacto: unTelContacto yCorreo: unCorreo [
+
+|unCliente|
+unCliente := self crearConDocumento: nroDocumento yNombre: unNombre yApellido: unApellido yDomicilio: unDomicilio .
+unCliente inicializarCon: unTelContacto yCorreo: unCorreo .
+^ unCliente
+]
+
+{ #category : 'aplicacion' }
+Cliente >> agregarMascota: unaMascota [
+colMascotas add: unaMascota .
+]
+
+{ #category : 'accessing' }
+Cliente >> getCorreo [
+^ correo 
+]
+
+{ #category : 'accessing' }
+Cliente >> getTelContacto [
+^ telContacto 
+]
+
+{ #category : 'initialization' }
+Cliente >> inicializarCon: unTel yCorreo: unCorreo [
+telContacto := unTel .
+correo := unCorreo .
+colMascotas := OrderedCollection new.
+]
+
+{ #category : 'public - modifiers' }
+Cliente >> setCorreo: unCorreo [
+correo := unCorreo .
+]
+
+{ #category : 'public - modifiers' }
+Cliente >> setTelContacto: unTel [
+telContacto := unTel .
+]
