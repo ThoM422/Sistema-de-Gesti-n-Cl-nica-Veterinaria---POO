@@ -2,6 +2,7 @@ Class {
 	#name : 'Diagnostico',
 	#superclass : 'Object',
 	#instVars : [
+		'id',
 		'fecha',
 		'descripcion',
 		'veterinario',
@@ -13,10 +14,10 @@ Class {
 }
 
 { #category : 'initialize' }
-Diagnostico class >> crearDiagnostico:unaFecha descripcion:unaDescrip veterinario:unVete mascota:unaMascota [ 
+Diagnostico class >> crearDiagnostico:unId fecha:unaFecha descripcion:unaDescrip veterinario:unVete mascota:unaMascota [ 
 	|unDiagnostico|
 		unDiagnostico := self new.
-		unDiagnostico inicializarDiagnostico:unaFecha  descripcion:unaDescrip  veterinario:unVete      mascota:unaMascota.
+		unDiagnostico inicializarDiagnostico:unId fecha:unaFecha  descripcion:unaDescrip  veterinario:unVete mascota:unaMascota.
 		^unDiagnostico.  
 ]
 
@@ -69,7 +70,8 @@ Diagnostico >> getVeterinario [
 ]
 
 { #category : 'initialize' }
-Diagnostico >> inicializarDiagnostico: unaFecha descripcion: unaDes veterinario:unVete mascota:unaMascota [ 
+Diagnostico >> inicializarDiagnostico: unId fecha:unaFecha descripcion: unaDes veterinario:unVete mascota:unaMascota [ 
+	id := unId.
 	fecha := unaFecha.
 	descripcion := unaDes.
 	veterinario := unVete.
@@ -89,6 +91,11 @@ Diagnostico >> registrarTratamiento:unTratamiento [
 		sePudo := unTratamiento esValido.
 		(sePudo) ifTrue:[colTratamientos add:unTratamiento].
 	^sePudo.
+]
+
+{ #category : 'operations' }
+Diagnostico >> verificarDiagnostico:unDiagnostico [
+	^(id = unDiagnostico id).
 ]
 
 { #category : 'accessing' }
