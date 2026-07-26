@@ -14,9 +14,9 @@ Class {
 Farmacologico class >> crearCon: fecha yMotivo: unMotivo yEstado: unEstado yDosis: unaDosis yFrecuencia: unaFrecuencia yMedicamento: unMedicamento [
 
 |unTratFarmacologico|
-unTratFarmacologico := self crearCon: fecha motivo: unMotivo estado: unEstado.
-unTratFarmacologico inicializarTratFarmacologico: unaDosis frecuencia: unaFrecuencia medicamento: unMedicamento .
-^ unTratFarmacologico 
+	unTratFarmacologico := self crearCon: fecha motivo: unMotivo estado: unEstado.
+	unTratFarmacologico inicializarTratFarmacologico: unaDosis frecuencia: unaFrecuencia medicamento: unMedicamento .
+^ unTratFarmacologico.
 ]
 
 { #category : 'accessing' }
@@ -29,6 +29,19 @@ Farmacologico >> dosis [
 Farmacologico >> dosis: anObject [
 
 	dosis := anObject
+]
+
+{ #category : 'operations' }
+Farmacologico >> esValido [
+	|sePudo rta rta2 diaHabil| 
+		sePudo := false.
+		rta := medicamento getVentaLibre.
+		(rta) ifFalse:[diaHabil := super esValido. 
+			(diaHabil) ifTrue:[ sePudo := true. ]].
+		
+		rta2 := medicamento verificarStock.
+		(rta2) ifTrue:[medicamento actualizarStock:dosis. sePudo := true.].
+	^sePudo.
 ]
 
 { #category : 'accessing' }
