@@ -60,3 +60,14 @@ Pago >> monto: anObject [
 
 	monto := anObject
 ]
+
+{ #category : 'operations' }
+Pago >> obtenerMontoPago [
+	|recargo porcentaje|
+		recargo := 0.
+		porcentaje := 0.
+		(medioPago := 'Tarjeta de Credito') ifTrue:[porcentaje := (monto*0.10)]
+		 ifFalse:[(medioPago := 'Billetera Virtual') ifTrue:[porcentaje := (monto*0.05)]].
+		recargo := monto + porcentaje.
+	^recargo. 
+]

@@ -24,7 +24,7 @@ Veterinaria class >> crearVeterinaria:unCuit [
 	^veterinaria.
 ]
 
-{ #category : 'aplicacion' }
+{ #category : 'operations' }
 Veterinaria >> buscarClienteConMascota: unaMascota [
 |rta|
 
@@ -36,6 +36,15 @@ rta := colClientes detect: [ :unCliente | unCliente recuperarCliente: unaMascota
 Veterinaria >> cuit: anObject [
 
 	cuit := anObject
+]
+
+{ #category : 'operations' }
+Veterinaria >> facturasPendientes [
+	|clientesConFacturasPendientes clienteDeudor|
+		clientesConFacturasPendientes := OrderedCollection new.
+		colFacturas do:[:factura|clienteDeudor:=factura verificarEstadoFactura. 
+			clientesConFacturasPendientes add: clienteDeudor.].
+	^clientesConFacturasPendientes.
 ]
 
 { #category : 'operations' }
