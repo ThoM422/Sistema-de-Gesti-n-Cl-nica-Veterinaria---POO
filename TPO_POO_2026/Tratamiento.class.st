@@ -83,3 +83,15 @@ Tratamiento >> motivo: anObject [
 
 	motivo := anObject
 ]
+
+{ #category : 'operations' }
+Tratamiento >> verificarTratamiento [
+|rtaVerifTrat rtaValido|
+rtaVerifTrat := false.
+(estado = 'pendiente')ifTrue: [ 
+	rtaValido := self esValido .
+	(rtaValido)ifTrue:[ rtaVerifTrat := true ].
+].
+^ rtaVerifTrat 
+
+]

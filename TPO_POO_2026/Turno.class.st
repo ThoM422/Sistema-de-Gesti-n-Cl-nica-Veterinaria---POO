@@ -102,3 +102,25 @@ medico := unMedico .
 Turno >> setMotivo: unMotivo [
 motivo := unMotivo .
 ]
+
+{ #category : 'aplicacion' }
+Turno >> verifHorario: unaFecha yHora: unaHora [
+^ ((fecha = unaFecha) & (hora = unaHora))
+
+]
+
+{ #category : 'aplicacion' }
+Turno >> verifPenalizacion: nroAusencias [
+|dia mes anio|
+(nroAusencias >= 4) ifTrue: [  
+	dia := fecha dayOfMonth . 
+	mes := fecha monthIndex + 1 .
+	anio := fecha year .
+	
+	(mes > 12) ifTrue: [ 
+		mes := 1 .
+		anio := anio + 1 ].
+	
+	fecha := Date newDay: dia month: mes year: anio
+]
+]
