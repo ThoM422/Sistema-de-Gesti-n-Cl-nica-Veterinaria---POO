@@ -68,6 +68,16 @@ mascota := unaMascota .
 medico := unMedico .
 ]
 
+{ #category : 'aplicacion' }
+Turno >> obtenerDocumento [
+	^cliente getNroDocumento.
+]
+
+{ #category : 'aplicacion' }
+Turno >> obtenerDocumentoMedico [
+	^medico getNroDocumento.
+]
+
 { #category : 'public - modifiers' }
 Turno >> setCliente: unCliente [
 cliente := unCliente .
@@ -123,4 +133,31 @@ Turno >> verifPenalizacion: nroAusencias [
 	
 	fecha := Date newDay: dia month: mes year: anio
 ]
+]
+
+{ #category : 'aplicacion' }
+Turno >> verificarCliente:unNroDocumento [
+	|rta rta2|
+		rta2 := false.
+		rta := cliente equals:unNroDocumento.
+		(rta) ifTrue:[
+			(estado='Ausente') ifTrue:[ rta2 := true]].
+	^rta2.
+]
+
+{ #category : 'aplicacion' }
+Turno >> verificarMascota [
+	|verifMas rta |
+		verifMas := false.
+		rta := cliente recuperarCliente:mascota.
+		(rta) ifTrue:[verifMas := true.].
+	^verifMas.
+]
+
+{ #category : 'aplicacion' }
+Turno >> verificarMedico:nroDocMedico [
+	|rta|
+		rta := false.
+		rta := medico equals:nroDocMedico.
+	^rta.
 ]

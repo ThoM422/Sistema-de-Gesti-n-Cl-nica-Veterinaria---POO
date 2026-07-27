@@ -25,6 +25,23 @@ Veterinaria class >> crearVeterinaria:unCuit [
 ]
 
 { #category : 'operations' }
+Veterinaria >> agendarTurno:unTurno [
+	|agregarTurno cantAusencias colTurnosMedico nroDoc rta verifMas verifMedicoRta nroDocMedico|
+		agregarTurno := false.
+		cantAusencias := 0.
+		colTurnosMedico := OrderedCollection new.
+		nroDoc := unTurno obtenerDocumento.
+		nroDocMedico := unTurno obtenerDocumentoMedico.
+		colTurnos do:[:turno|rta := (turno verificarCliente:nroDoc). 
+			(rta) ifTrue:[cantAusencias := cantAusencias+1.]].
+		verifMas := unTurno verificarMascota.
+		(verifMas) ifTrue:[
+			unTurno verifPenalizacion: cantAusencias.
+			colTurnosMedico := colTurnos select:[:turno|turno verificarMedico:nroDocMedico.]
+		]
+]
+
+{ #category : 'operations' }
 Veterinaria >> buscarClienteConMascota: unaMascota [
 |rta|
 

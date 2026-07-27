@@ -24,6 +24,11 @@ Cliente >> agregarMascota: unaMascota [
 colMascotas add: unaMascota .
 ]
 
+{ #category : 'aplicacion' }
+Cliente >> equals:unNroDocumento [ 
+	^(nroDocumento = unNroDocumento ).
+]
+
 { #category : 'accessing' }
 Cliente >> getCorreo [
 ^ correo 
