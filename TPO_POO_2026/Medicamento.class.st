@@ -19,6 +19,11 @@ Medicamento class >> crearMedicamentoCon:nombre precio:unPrecio ventaLibre:esLib
 	^unMedicamento.
 ]
 
+{ #category : 'operations' }
+Medicamento >> actualizarStock:unaDosis [
+	stock := stock - unaDosis.
+]
+
 { #category : 'accessing' }
 Medicamento >> getNomDroga [
 
@@ -73,4 +78,12 @@ Medicamento >> stock: anObject [
 Medicamento >> ventaLibre: anObject [
 
 	ventaLibre := anObject
+]
+
+{ #category : 'operations' }
+Medicamento >> verificarStock [
+	|verif|
+		verif := false.
+		(stock>1) ifTrue:[verif := true].
+	^verif.
 ]
