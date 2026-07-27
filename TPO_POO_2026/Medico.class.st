@@ -24,6 +24,11 @@ Medico >> agregarMatricula: unaMatricula [
 colMatriculas add: unaMatricula .
 ]
 
+{ #category : 'aplicacion' }
+Medico >> equals:nroDocMedico [
+	^(nroDocumento = nroDocMedico).
+]
+
 { #category : 'accessing' }
 Medico >> getCuil [
 ^ cuil 
