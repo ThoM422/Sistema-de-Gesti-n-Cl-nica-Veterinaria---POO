@@ -40,11 +40,10 @@ Veterinaria >> cuit: anObject [
 
 { #category : 'operations' }
 Veterinaria >> facturasPendientes [
-	|clientesConFacturasPendientes clienteDeudor|
+	|clientesConFacturasPendientes|
 		clientesConFacturasPendientes := OrderedCollection new.
-		colFacturas do:[:factura|clienteDeudor:=factura verificarEstadoFactura. 
-			clientesConFacturasPendientes add: clienteDeudor.].
-	^clientesConFacturasPendientes.
+		clientesConFacturasPendientes := colFacturas select: [ :unaFactura | |h| h:= unaFactura verificarEstadoFactura. h isNotEmpty ].
+		^ clientesConFacturasPendientes 
 ]
 
 { #category : 'operations' }

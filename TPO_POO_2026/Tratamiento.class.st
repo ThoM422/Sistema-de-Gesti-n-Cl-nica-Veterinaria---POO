@@ -27,6 +27,11 @@ Tratamiento class >> iniciar [
 ]
 
 { #category : 'operations' }
+Tratamiento >> calcularValorTratamiento [
+^ self getCostoBase .
+]
+
+{ #category : 'operations' }
 Tratamiento >> esValido [
 	|sePudo rta nroDia|
 		sePudo := false.

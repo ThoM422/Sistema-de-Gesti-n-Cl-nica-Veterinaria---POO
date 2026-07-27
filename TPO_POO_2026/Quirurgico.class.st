@@ -26,8 +26,8 @@ Quirurgico class >> TablaAnestesia [
 { #category : 'class variables' }
 Quirurgico class >> TablaRiesgo [ 
 	TablaRiesgo := Dictionary new.
-	TablaRiesgo at: 'nivel1' put: 0.10.
-	TablaRiesgo at: 'nivel2' put: 0.20.
+	TablaRiesgo at: '1' put: 0.10.
+	TablaRiesgo at: '2' put: 0.20.
 	
 
 ]
@@ -38,6 +38,18 @@ Quirurgico class >> crearCon:unaFecha  yMotivo:unMotivo  yEstado:unEstado  yNomb
 		unTratamientoQuirurgico := self crearCon:unaFecha  motivo:unMotivo  estado:unEstado.
 		unTratamientoQuirurgico inicializarTratQuirurgicoCon:unNombre  nivelRiesgo:unNivel  tipoAnestesia:unTipo.
 	^unTratamientoQuirurgico.
+]
+
+{ #category : 'operations' }
+Quirurgico >> calcularValorTratamiento [ 
+|costoBase porcentajeRiesgo valorAnestesia subtotal aumento valorTratamiento|
+costoBase := super calcularValorTratamiento .
+porcentajeRiesgo := self obtenerPorcentaje .
+valorAnestesia := self obtenerValorAnestesia .
+subtotal := costoBase + valorAnestesia .
+aumento := subtotal * porcentajeRiesgo .
+valorTratamiento := subtotal + aumento .
+^ valorTratamiento 
 ]
 
 { #category : 'operations' }
@@ -84,6 +96,16 @@ Quirurgico >> nivelRiesgo: anObject [
 Quirurgico >> nombreProcedimiento: anObject [
 
 	nombreProcedimiento := anObject
+]
+
+{ #category : 'operations' }
+Quirurgico >> obtenerPorcentaje [
+^ TablaRiesgo at: nivelRiesgo .
+]
+
+{ #category : 'operations' }
+Quirurgico >> obtenerValorAnestesia [
+^ TablaAnestesia at: tipoAnestesia 
 ]
 
 { #category : 'accessing' }

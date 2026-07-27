@@ -59,9 +59,9 @@ Factura >> registrarPago:unPago [
 { #category : 'operations' }
 Factura >> verificarEstadoFactura [
 	|sumaPagos faltante clienteDeudor|
+	clienteDeudor := Array new.
 	(estadoPago='Pendiente')ifTrue:[sumaPagos := self obtenerPago. 
 		faltante := (montoTotal - sumaPagos).
-		clienteDeudor := Array new.
 		clienteDeudor at:1 put: cliente.
 		clienteDeudor at:2 put: faltante.].
 	^clienteDeudor.

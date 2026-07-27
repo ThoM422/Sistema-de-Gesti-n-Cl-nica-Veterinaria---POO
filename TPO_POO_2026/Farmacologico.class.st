@@ -19,6 +19,19 @@ Farmacologico class >> crearCon: fecha yMotivo: unMotivo yEstado: unEstado yDosi
 ^ unTratFarmacologico.
 ]
 
+{ #category : 'operations' }
+Farmacologico >> calcularValorTratamiento [ 
+|costoBase precio valorTratamiento descuento|
+costoBase := super calcularValorTratamiento .
+precio := medicamento getPrecio .
+valorTratamiento := (precio * dosis) + costoBase .
+(valorTratamiento > 40000)ifTrue: [ 
+	descuento := valorTratamiento * 0.10 .
+	valorTratamiento := valorTratamiento - descuento .
+].
+^ valorTratamiento 
+]
+
 { #category : 'accessing' }
 Farmacologico >> dosis [
 
