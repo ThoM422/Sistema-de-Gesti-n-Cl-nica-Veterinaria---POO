@@ -26,7 +26,7 @@ Veterinaria class >> crearVeterinaria:unCuit [
 
 { #category : 'operations' }
 Veterinaria >> agendarTurno:unTurno [
-	|agregarTurno cantAusencias colTurnosMedico nroDoc rta verifMas verifMedicoRta nroDocMedico|
+	|agregarTurno cantAusencias colTurnosMedico nroDoc rta verifMas verifMedicoRta nroDocMedico unaFecha unHorario|
 		agregarTurno := false.
 		cantAusencias := 0.
 		colTurnosMedico := OrderedCollection new.
@@ -37,8 +37,13 @@ Veterinaria >> agendarTurno:unTurno [
 		verifMas := unTurno verificarMascota.
 		(verifMas) ifTrue:[
 			unTurno verifPenalizacion: cantAusencias.
-			colTurnosMedico := colTurnos select:[:turno|turno verificarMedico:nroDocMedico.]
-		]
+			colTurnosMedico := colTurnos select:[:turno|turno verificarMedico:nroDocMedico.].
+			unaFecha := unTurno getFecha .
+			unHorario := unTurno getHora .
+			verifMedicoRta := colTurnosMedico detect: [ :turnoCMedico | turnoCMedico verifHorario: unaFecha yHora: unHorario ] ifNone: [ nil ].
+			(verifMedicoRta) ifNil: [ colTurnos add: unTurno. agregarTurno := true ].
+		].
+^ agregarTurno 
 ]
 
 { #category : 'operations' }
@@ -78,6 +83,13 @@ Veterinaria >> generarFactura:unDiagnostico [
 				sePudo := true.
 			].
 		^sePudo.
+]
+
+{ #category : 'operations' }
+Veterinaria >> generarListadoFaltantes [
+|medicamentosSinStock|
+medicamentosSinStock := colMedicamentos reject: [ :unMedicamento | unMedicamento verificarStock ].
+^ medicamentosSinStock 
 ]
 
 { #category : 'accessing' }
