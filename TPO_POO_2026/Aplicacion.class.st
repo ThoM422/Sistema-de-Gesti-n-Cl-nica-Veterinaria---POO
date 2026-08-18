@@ -68,3 +68,10 @@ medico := unMedico .
 Aplicacion >> setVacuna: unaVacuna [
 vacuna := unaVacuna .
 ]
+
+{ #category : 'operations' }
+Aplicacion >> verificarAplicacionDe:unaMascota [
+	|rtaMascota|
+		rtaMascota := mascota verificarMascota:unaMascota.
+	^rtaMascota.
+]

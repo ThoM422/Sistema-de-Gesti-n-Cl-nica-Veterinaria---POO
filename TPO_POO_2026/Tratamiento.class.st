@@ -28,7 +28,7 @@ Tratamiento class >> iniciar [
 
 { #category : 'operations' }
 Tratamiento >> calcularValorTratamiento [
-^ self getCostoBase .
+	^ self getCostoBase.
 ]
 
 { #category : 'operations' }

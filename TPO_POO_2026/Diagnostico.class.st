@@ -110,6 +110,13 @@ Diagnostico >> verificarDiagnostico:unDiagnostico [
 	^(id = unDiagnostico getId).
 ]
 
+{ #category : 'operations' }
+Diagnostico >> verificarDiagnosticoDe:unaMascota [
+	|rtaMascota|
+		rtaMascota := mascota verificarMascota:unaMascota.
+	^rtaMascota.
+]
+
 { #category : 'accessing' }
 Diagnostico >> veterinario: anObject [
 

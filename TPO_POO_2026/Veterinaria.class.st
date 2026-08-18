@@ -98,6 +98,17 @@ Veterinaria >> getCuit [
 	^ cuit
 ]
 
+{ #category : 'operations' }
+Veterinaria >> historialClinicoDe:unaMascota [
+	|colApli colDiag tupla|
+		colApli := OrderedCollection new.
+		colDiag := OrderedCollection new.
+		colDiag := colDiagnosticos select:[:unDiagnostico|unDiagnostico verificarDiagnosticoDe:unaMascota.].
+		colApli := colAplicaciones select:[:unaApli|unaApli verificarAplicacionDe: unaMascota.].
+		tupla := #(colDiag colApli).
+	^tupla.
+]
+
 { #category : 'initialize' }
 Veterinaria >> inicializarVeterinariaCon: unCuit [
 	cuit := unCuit.
