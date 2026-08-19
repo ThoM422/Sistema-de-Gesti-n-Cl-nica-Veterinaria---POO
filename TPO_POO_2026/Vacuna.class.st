@@ -20,6 +20,11 @@ unaVacuna inicializarConNombre: unNombre yLaboratorio: unLaboratorio yEspDestino
 ^ unaVacuna 
 ]
 
+{ #category : 'operations' }
+Vacuna >> esLaVacuna:unaVacuna [
+	^(unaVacuna getNombre = nombre)
+]
+
 { #category : 'accessing' }
 Vacuna >> getEspDestino [
 ^ espDestino 

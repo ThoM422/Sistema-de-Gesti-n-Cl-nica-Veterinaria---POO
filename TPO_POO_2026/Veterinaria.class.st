@@ -121,3 +121,10 @@ Veterinaria >> inicializarVeterinariaCon: unCuit [
 	colAplicaciones := OrderedCollection new.
 	colMedicamentos := OrderedCollection new.
 ]
+
+{ #category : 'operations' }
+Veterinaria >> ultimaAplicacionDe:unaVacuna [
+	|colAplicacionVacuna|
+		colAplicacionVacuna := OrderedCollection new.
+		colAplicacionVacuna := colAplicaciones select:[:unaApli|unaApli obtenerVacunas:unaVacuna.]
+]
