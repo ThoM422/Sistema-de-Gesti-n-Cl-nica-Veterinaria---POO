@@ -20,17 +20,6 @@ unaAplicacion inicializarConVacuna: unaVacuna yMascota: unaMascota yFecha: unaFe
 ^ unaAplicacion 
 ]
 
-{ #category : 'operations' }
-Aplicacion >> filtrarFechaReciente:colAplicacionVacuna [
-	|fechaABuscar unaAplicacion unaFecha|
-		fechaABuscar := nil.
-		unaAplicacion := nil.
-		colAplicacionVacuna do:[:unaApli|unaFecha := unaApli getFecha.
-													(unaFecha < fechaABuscar) ifTrue:[fechaABuscar := unaFecha .
-																							unaAplicacion := unaApli.]].
-			^unaAplicacion.
-]
-
 { #category : 'accessing' }
 Aplicacion >> getFecha [
 ^ fecha 
@@ -85,11 +74,4 @@ medico := unMedico .
 { #category : 'public - modifiers' }
 Aplicacion >> setVacuna: unaVacuna [
 vacuna := unaVacuna .
-]
-
-{ #category : 'operations' }
-Aplicacion >> verificarAplicacionDe:unaMascota [
-	|rtaMascota|
-		rtaMascota := mascota verificarMascota:unaMascota.
-	^rtaMascota.
 ]

@@ -7,19 +7,36 @@ Class {
 		'especie',
 		'raza',
 		'fechaNac',
-		'peso'
+		'peso',
+		'colAplicaciones'
 	],
 	#category : 'TPO_POO_2026',
 	#package : 'TPO_POO_2026'
 }
 
 { #category : 'constructor' }
-Mascota class >> crearConId: unId yNombre: unNombre yEspecie: unaEspecie yRaza: unaRaza yFechaNac: unaFechaNac yPeso: unPeso [
+Mascota class >> crearConId: unId yNombre: unNombre yEspecie: unaEspecie yRaza: unaRaza yFechaNac: unaFechaNac yPeso: unPeso yColAplicaciones: unaColApli [
 
 |unaMascota|
 unaMascota := self new.
-unaMascota inicializarConNombre: unNombre yEspecie: unaEspecie yRaza: unaRaza yFechaNac: unaFechaNac yPeso: unPeso.
+unaMascota inicializarConId: unId yNombre: unNombre yEspecie: unaEspecie yRaza: unaRaza yFechaNac: unaFechaNac yPeso: unPeso yColAplicaciones: unaColApli .
 ^ unaMascota 
+]
+
+{ #category : 'aplicacion' }
+Mascota >> filtrarFechaReciente:colAplicacionVacuna [
+	|fechaABuscar unaAplicacion unaFecha|
+		fechaABuscar := nil.
+		unaAplicacion := nil.
+		colAplicacionVacuna do:[:unaApli|unaFecha := unaApli getFecha.
+													(unaFecha < fechaABuscar) ifTrue:[fechaABuscar := unaFecha .
+																							unaAplicacion := unaApli.]].
+			^unaAplicacion.
+]
+
+{ #category : 'accessing' }
+Mascota >> getColAplicaciones [
+^ colAplicaciones 
 ]
 
 { #category : 'accessing' }
@@ -58,13 +75,14 @@ Mascota >> getRaza [
 ]
 
 { #category : 'initialization' }
-Mascota >> inicializarConId: unId yNombre: unNombre yEspecie: unaEspecie yRaza: unaRaza yFechaNac: unaFechaNac yPeso: unPeso [
+Mascota >> inicializarConId: unId yNombre: unNombre yEspecie: unaEspecie yRaza: unaRaza yFechaNac: unaFechaNac yPeso: unPeso yColAplicaciones: unaColApli [
 id := unId .
 nombre := unNombre .
 especie := unaEspecie .
 raza := unaRaza .
 fechaNac := unaFechaNac .
 peso := unPeso .
+colAplicaciones := unaColApli .
 ]
 
 { #category : 'public - modifiers' }
@@ -100,6 +118,14 @@ Mascota >> setPeso: anObject [
 Mascota >> setRaza: anObject [
 
 	raza := anObject
+]
+
+{ #category : 'aplicacion' }
+Mascota >> ultimaAplicacionDe:unaVacuna [
+	|colAplicacionVacuna|
+		colAplicacionVacuna := OrderedCollection new.
+		colAplicacionVacuna := colAplicaciones select: [ :unaApli | unaApli obtenerVacuna: unaVacuna ].
+		^ self filtrarFechaReciente: colAplicacionVacuna 
 ]
 
 { #category : 'aplicacion' }

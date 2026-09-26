@@ -104,7 +104,7 @@ Veterinaria >> historialClinicoDe:unaMascota [
 		colApli := OrderedCollection new.
 		colDiag := OrderedCollection new.
 		colDiag := colDiagnosticos select:[:unDiagnostico|unDiagnostico verificarDiagnosticoDe:unaMascota.].
-		colApli := colAplicaciones select:[:unaApli|unaApli verificarAplicacionDe: unaMascota.].
+		colApli := unaMascota getColAplicaciones .
 		tupla := #(colDiag colApli).
 	^tupla.
 ]
@@ -120,11 +120,4 @@ Veterinaria >> inicializarVeterinariaCon: unCuit [
 	colFacturas := OrderedCollection new.
 	colAplicaciones := OrderedCollection new.
 	colMedicamentos := OrderedCollection new.
-]
-
-{ #category : 'operations' }
-Veterinaria >> ultimaAplicacionDe:unaVacuna [
-	|colAplicacionVacuna|
-		colAplicacionVacuna := OrderedCollection new.
-		colAplicacionVacuna := colAplicaciones select:[:unaApli|unaApli obtenerVacunas:unaVacuna.]
 ]
