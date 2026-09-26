@@ -43,13 +43,13 @@ Factura >> obtenerPago [
 
 { #category : 'operations' }
 Factura >> registrarPago:unPago [
-	|verifRegistro sumaPagos montoPago rta|
+	|verifRegistro sumaPagos montoConRecargo montoAPagar|
 		verifRegistro := false.
 		(estadoPago := 'Pendiente') ifTrue:[
 			sumaPagos := self obtenerPago.
-			montoPago := unPago obtenerMontoPago.
-			rta := sumaPagos + montoPago.
-			(rta<montoTotal) ifTrue:[colPagos add:unPago] ifFalse:[colPagos add:unPago. estadoPago := 'Pagado'].
+			montoConRecargo := unPago obtenerMontoPago.
+			montoAPagar := montoTotal - sumaPagos.
+			(montoAPagar>montoConRecargo) ifTrue:[colPagos add:unPago] ifFalse:[colPagos add:unPago. estadoPago := 'Pagado'].
 			verifRegistro := true.
 			
 			].
