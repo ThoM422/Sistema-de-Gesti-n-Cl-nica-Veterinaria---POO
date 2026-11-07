@@ -52,6 +52,11 @@ Veterinaria >> agregarCliente: unCliente [
 ]
 
 { #category : 'operations' }
+Veterinaria >> agregarFactura: unaFactura [
+	colFacturas add:unaFactura.
+]
+
+{ #category : 'operations' }
 Veterinaria >> agregarMedicamentos: unMedicamento [.
 	colMedicamentos add: unMedicamento.
 ]
@@ -77,10 +82,19 @@ Veterinaria >> cuit: anObject [
 
 { #category : 'operations' }
 Veterinaria >> facturasPendientes [
-	|clientesConFacturasPendientes|
-		clientesConFacturasPendientes := OrderedCollection new.
-		clientesConFacturasPendientes := colFacturas select: [ :unaFactura | |h| h:= unaFactura verificarEstadoFactura. h isNotEmpty ].
-		^ clientesConFacturasPendientes 
+	| clientesConFacturasPendientes clienteDeudor |
+	clientesConFacturasPendientes := OrderedCollection new.
+	
+	colFacturas do: [ :factura | 
+		clienteDeudor := factura verificarEstadoFactura.
+		
+		"Solo agregamos a la colección si el resultado NO fue nil"
+		clienteDeudor ifNotNil: [ 
+			clientesConFacturasPendientes add: clienteDeudor.
+		].
+	].
+
+	^ clientesConFacturasPendientes.
 ]
 
 { #category : 'operations' }
