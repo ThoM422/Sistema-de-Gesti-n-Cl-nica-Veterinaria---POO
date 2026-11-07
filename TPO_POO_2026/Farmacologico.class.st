@@ -6,6 +6,9 @@ Class {
 		'frecuencia',
 		'medicamento'
 	],
+	#classVars : [
+		'PorcentajeDescuento'
+	],
 	#category : 'TPO_POO_2026',
 	#package : 'TPO_POO_2026'
 }
@@ -19,6 +22,12 @@ Farmacologico class >> crearCon: fecha yMotivo: unMotivo yEstado: unEstado yDosi
 ^ unTratFarmacologico.
 ]
 
+{ #category : 'initialize' }
+Farmacologico class >> initialize [ 
+	super initialize.
+	PorcentajeDescuento := 0.10.
+]
+
 { #category : 'operations' }
 Farmacologico >> calcularValorTratamiento [ 
 |costoBase precio valorTratamiento descuento|
@@ -26,7 +35,7 @@ costoBase := super calcularValorTratamiento .
 precio := medicamento getPrecio .
 valorTratamiento := (precio * dosis) + costoBase .
 (valorTratamiento > 40000)ifTrue: [ 
-	descuento := valorTratamiento * 0.10 .
+	descuento := valorTratamiento * PorcentajeDescuento .
 	valorTratamiento := valorTratamiento - descuento .
 ].
 ^ valorTratamiento 

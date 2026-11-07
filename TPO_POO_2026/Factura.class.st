@@ -22,6 +22,11 @@ Factura class >> crearCon:unaFecha diagnostico:unDiag montoTotal:unMonto cuitVet
 	^unaFactura.
 ]
 
+{ #category : 'operations' }
+Factura >> agregarPago: unPago [
+	colPagos add:unPago.
+]
+
 { #category : 'initialize' }
 Factura >> inicializarFacturaCon:unaFecha diagnostico:unDiag montoTotal:unMonto cuitVet:cuit estadoPago:unEstadoPago cliente:unCliente [ 
 	fecha := unaFecha.

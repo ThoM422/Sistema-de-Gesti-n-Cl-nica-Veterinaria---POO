@@ -22,6 +22,11 @@ Diagnostico class >> crearDiagnostico:unId fecha:unaFecha descripcion:unaDescrip
 ]
 
 { #category : 'operations' }
+Diagnostico >> agregarTratamiento: unTratamiento [
+	colTratamientos add: unTratamiento.
+]
+
+{ #category : 'operations' }
 Diagnostico >> calcularMontoFinal [
 |valorTratamiento|
 valorTratamiento := colTratamientos inject: 0 into: [ :montoFinal :unTratamiento | montoFinal + (unTratamiento calcularValorTratamiento) ].

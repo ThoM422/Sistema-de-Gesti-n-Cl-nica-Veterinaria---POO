@@ -47,6 +47,21 @@ Veterinaria >> agendarTurno:unTurno [
 ]
 
 { #category : 'operations' }
+Veterinaria >> agregarCliente: unCliente [
+	colClientes add:unCliente.
+]
+
+{ #category : 'operations' }
+Veterinaria >> agregarMedicamentos: unMedicamento [.
+	colMedicamentos add: unMedicamento.
+]
+
+{ #category : 'operations' }
+Veterinaria >> agregarMedico: unMedico [
+ 	colVeterinarios add: unMedico.
+]
+
+{ #category : 'operations' }
 Veterinaria >> buscarClienteConMascota: unaMascota [
 |rta|
 
