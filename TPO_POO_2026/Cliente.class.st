@@ -51,7 +51,7 @@ Cliente >> recuperarCliente: unaMascota [
 |rta|
 
 rta := colMascotas detect: [ :mascota | mascota verificarMascota: unaMascota ] ifNone: [ nil ] .
-^ (rta) ifNotNil: [ true ]
+^ (rta) ifNotNil: [ true ] ifNil: [ false ]
 ]
 
 { #category : 'public - modifiers' }
