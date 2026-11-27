@@ -50,13 +50,12 @@ Factura >> obtenerPago [
 Factura >> registrarPago:unPago [
 	|verifRegistro sumaPagos montoConRecargo montoAPagar|
 		verifRegistro := false.
-		(estadoPago := 'Pendiente') ifTrue:[
+		(estadoPago = 'Pendiente') ifTrue:[
 			sumaPagos := self obtenerPago.
 			montoConRecargo := unPago obtenerMontoPago.
 			montoAPagar := montoTotal - sumaPagos.
 			(montoAPagar>montoConRecargo) ifTrue:[colPagos add:unPago] ifFalse:[colPagos add:unPago. estadoPago := 'Pagado'].
 			verifRegistro := true.
-			
 			].
 		^verifRegistro.
 ]

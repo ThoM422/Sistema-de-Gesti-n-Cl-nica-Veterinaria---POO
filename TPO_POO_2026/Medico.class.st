@@ -48,7 +48,7 @@ colMatriculas := OrderedCollection new .
 
 { #category : 'aplicacion' }
 Medico >> recuperarCliente: unaMascota [
-^ nil
+^ false
 ]
 
 { #category : 'public - modifiers' }

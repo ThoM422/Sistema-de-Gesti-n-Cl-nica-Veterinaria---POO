@@ -24,14 +24,20 @@ unaMascota inicializarConId: unId yNombre: unNombre yEspecie: unaEspecie yRaza: 
 ]
 
 { #category : 'aplicacion' }
-Mascota >> filtrarFechaReciente:colAplicacionVacuna [
-	|fechaABuscar unaAplicacion unaFecha|
-		fechaABuscar := nil.
-		unaAplicacion := nil.
-		colAplicacionVacuna do:[:unaApli|unaFecha := unaApli getFecha.
-													(unaFecha < fechaABuscar) ifTrue:[fechaABuscar := unaFecha .
-																							unaAplicacion := unaApli.]].
-			^unaAplicacion.
+Mascota >> filtrarFechaReciente: colAplicacionVacuna [
+	| fechaABuscar unaAplicacion unaFecha |
+	fechaABuscar := nil.
+	unaAplicacion := nil.
+	colAplicacionVacuna do: [ :unaApli |
+		unaFecha := unaApli getFecha.
+		(fechaABuscar isNil or: [ unaFecha > fechaABuscar ]) ifTrue: [
+			fechaABuscar := unaFecha.
+			unaAplicacion := unaApli.
+		].
+	].
+	^ unaAplicacion.
+			
+		
 ]
 
 { #category : 'accessing' }

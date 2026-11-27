@@ -57,7 +57,7 @@ Quirurgico >> esValido [
 	|tratamientoRegistrado diaHabil|
 		tratamientoRegistrado := true.
 		diaHabil := super esValido.
-		(diaHabil) ifTrue:[(nivelRiesgo=2) ifTrue:[ (tipoAnestesia='General') ifFalse:[tratamientoRegistrado := false.]]].
+		(diaHabil) ifTrue:[(nivelRiesgo='2') ifTrue:[ (tipoAnestesia='General') ifFalse:[tratamientoRegistrado := false.]]].
 	^tratamientoRegistrado.
 ]
 

@@ -103,7 +103,7 @@ Veterinaria >> generarFactura:unDiagnostico [
 		sePudo := false.
 		hoy := Date today.
 		existe := colFacturas detect:[:factura|factura verificarFactura: unDiagnostico.] ifNone:[nil].
-		(existe isEmpty) ifTrue:[
+		(existe) ifNil:[
 				montoFinal := unDiagnostico calcularMontoFinal.
 				mascota := unDiagnostico getMascota.
 				clienteAsociado := self buscarClienteConMascota:mascota.

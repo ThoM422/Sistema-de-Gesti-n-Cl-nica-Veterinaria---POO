@@ -55,8 +55,8 @@ Farmacologico >> dosis: anObject [
 
 { #category : 'operations' }
 Farmacologico >> esValido [
-	|sePudo hayVentaLibre tratamientoRegistrado diaHabil| 
-		sePudo := false.
+	|hayVentaLibre tratamientoRegistrado diaHabil| 
+		tratamientoRegistrado := false.
 		hayVentaLibre := medicamento getVentaLibre.
 		(hayVentaLibre) ifFalse:[diaHabil := super esValido. 
 			(diaHabil) ifTrue:[tratamientoRegistrado := self irAVerificarStock.]]
@@ -85,10 +85,11 @@ Farmacologico >> inicializarTratFarmacologico:unaDosis frecuencia:unaFrecuencia 
 
 { #category : 'operations' }
 Farmacologico >> irAVerificarStock [
-	|hayStock|
+	|hayStock |
 		hayStock := medicamento verificarStock.
-		(hayStock) ifTrue:[medicamento actualizarStock:dosis].
+		(hayStock & (dosis <= medicamento getStock)) ifTrue:[medicamento actualizarStock:dosis] ifFalse:[hayStock := false.].
 	^hayStock.
+
 
 ]
 
