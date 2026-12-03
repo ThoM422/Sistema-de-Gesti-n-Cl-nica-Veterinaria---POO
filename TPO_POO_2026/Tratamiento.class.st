@@ -32,6 +32,10 @@ Tratamiento >> calcularValorTratamiento [
 ]
 
 { #category : 'operations' }
+Tratamiento >> descontarStock [ 
+]
+
+{ #category : 'operations' }
 Tratamiento >> esValido [
 	|sePudo rta nroDia|
 		sePudo := false.

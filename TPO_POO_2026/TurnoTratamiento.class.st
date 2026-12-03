@@ -39,17 +39,6 @@ tratamiento := unTratamiento .
 ]
 
 { #category : 'aplicacion' }
-TurnoTratamiento >> verifPenalizacion: nroAusencias [
-|rtaVerifTrat cantDias|
-rtaVerifTrat := tratamiento verificarTratamiento .
-(rtaVerifTrat )ifTrue:[ 
-	cantDias := nroAusencias * 10 .
-	fecha := fecha addDays: cantDias .
-].
-
-]
-
-{ #category : 'aplicacion' }
 TurnoTratamiento >> verificarTratamientoAsociado [
 	^ tratamiento verificarTratamiento
 ]
