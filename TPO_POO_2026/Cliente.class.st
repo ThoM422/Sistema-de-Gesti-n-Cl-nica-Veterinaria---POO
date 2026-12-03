@@ -30,6 +30,11 @@ Cliente >> equals:unNroDocumento [
 ]
 
 { #category : 'accessing' }
+Cliente >> getColMascotas [
+^ colMascotas 
+]
+
+{ #category : 'accessing' }
 Cliente >> getCorreo [
 ^ correo 
 ]

@@ -13,7 +13,7 @@ Class {
 	#package : 'TPO_POO_2026'
 }
 
-{ #category : 'class variables' }
+{ #category : 'initialize' }
 Pago class >> TablaConRecargo [
 	TablaPorcentajeRecargo := Dictionary new.
 	TablaPorcentajeRecargo at: 'Efectivo' put: 0.

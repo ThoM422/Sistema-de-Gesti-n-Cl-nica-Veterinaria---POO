@@ -25,30 +25,40 @@ Veterinaria class >> crearVeterinaria:unCuit [
 ]
 
 { #category : 'operations' }
-Veterinaria >> agendarTurno:unTurno [
-	|agregarTurno cantAusencias colTurnosMedico nroDoc rta verifMas verifMedicoRta nroDocMedico unaFecha unHorario|
+Veterinaria >> actualizarEstadoTurno: unTurno estado: unEstado [
+	unTurno setEstado: unEstado .
+]
+
+{ #category : 'operations' }
+Veterinaria >> agendarTurno: unTurno [ 
+|agregarTurno colTurnosMedico nroDoc verifMas verifMedicoRta nroDocMedico unaFecha unHorario fechaHabilitada verifPenalizacion verifTratamiento|
 		agregarTurno := false.
-		cantAusencias := 0.
 		colTurnosMedico := OrderedCollection new.
 		nroDoc := unTurno obtenerDocumento.
 		nroDocMedico := unTurno obtenerDocumentoMedico.
-		colTurnos do:[:turno|rta := (turno verificarCliente:nroDoc). 
-			(rta) ifTrue:[cantAusencias := cantAusencias+1.]].
+		unaFecha := unTurno getFecha .
+		unHorario := unTurno getHora .
+		fechaHabilitada := self fechaHabilitadaPara: nroDoc.
+		verifPenalizacion := (fechaHabilitada isNil) or: [ unaFecha >= fechaHabilitada ].
 		verifMas := unTurno verificarMascota.
-		(verifMas) ifTrue:[
-			unTurno verifPenalizacion: cantAusencias.
+		verifTratamiento := unTurno verificarTratamientoAsociado.
+		(verifPenalizacion and: (verifMas and: verifTratamiento)) ifTrue:[
 			colTurnosMedico := colTurnos select:[:turno|turno verificarMedico:nroDocMedico.].
-			unaFecha := unTurno getFecha .
-			unHorario := unTurno getHora .
 			verifMedicoRta := colTurnosMedico detect: [ :turnoCMedico | turnoCMedico verifHorario: unaFecha yHora: unHorario ] ifNone: [ nil ].
 			(verifMedicoRta) ifNil: [ colTurnos add: unTurno. agregarTurno := true ].
 		].
 ^ agregarTurno 
+
 ]
 
 { #category : 'operations' }
 Veterinaria >> agregarCliente: unCliente [
 	colClientes add:unCliente.
+]
+
+{ #category : 'accessing' }
+Veterinaria >> agregarDiagnostico: unDiagnostico [
+	colDiagnosticos add: unDiagnostico .
 ]
 
 { #category : 'operations' }
@@ -57,7 +67,7 @@ Veterinaria >> agregarFactura: unaFactura [
 ]
 
 { #category : 'operations' }
-Veterinaria >> agregarMedicamentos: unMedicamento [.
+Veterinaria >> agregarMedicamentos: unMedicamento [
 	colMedicamentos add: unMedicamento.
 ]
 
@@ -98,6 +108,35 @@ Veterinaria >> facturasPendientes [
 ]
 
 { #category : 'operations' }
+Veterinaria >> facturasPendientesDe: unCliente [ 
+|pendientes|
+		pendientes := colFacturas select: [ :factura | (factura getEstadoPago = 'Pendiente') and: [ factura getCliente = unCliente ] ].
+	^ pendientes
+]
+
+{ #category : 'operations' }
+Veterinaria >> fechaHabilitadaPara: unNroDocumento [ 
+|ausentesConsulta ultimoAusente fechaHabilitada turnosTratamiento cantConsecutivas sigueRacha fechaTratamiento|
+		fechaHabilitada := nil.
+		ausentesConsulta := colTurnos select: [ :turno | (turno verificarCliente: unNroDocumento) and: [ turno esDeConsulta ] ].
+		(ausentesConsulta size >= 4) ifTrue: [ultimoAusente := (ausentesConsulta asSortedCollection: [ :t1 :t2 | t1 getFecha <= t2 getFecha ]) last.
+		fechaHabilitada := ultimoAusente fechaFinPenalizacion: ausentesConsulta size ].
+		turnosTratamiento := (colTurnos select: [ :turno | (turno esDelCliente: unNroDocumento) and: [ turno esDeConsulta not and: [ turno estaAusente or: [ turno fueAtendido ] ] ] ])
+		asSortedCollection: [ :t1 :t2 | t1 getFecha <= t2 getFecha ].
+		cantConsecutivas := 0.
+		ultimoAusente := nil.
+		sigueRacha := true.
+		turnosTratamiento reverseDo: [ :turno |
+			(sigueRacha and: [ turno estaAusente ])
+				ifTrue: [ cantConsecutivas := cantConsecutivas + 1.
+					ultimoAusente ifNil: [ ultimoAusente := turno ] ]
+				ifFalse: [ sigueRacha := false ] ].
+		(cantConsecutivas > 0) ifTrue: [fechaTratamiento := ultimoAusente fechaFinPenalizacion: cantConsecutivas. ((fechaHabilitada isNil) or: [ fechaTratamiento > fechaHabilitada ]) ifTrue: [ fechaHabilitada := fechaTratamiento ] ].
+	^ fechaHabilitada
+
+]
+
+{ #category : 'operations' }
 Veterinaria >> generarFactura:unDiagnostico [
 	|existe hoy montoFinal mascota clienteAsociado unaFactura sePudo|
 		sePudo := false.
@@ -122,6 +161,36 @@ medicamentosSinStock := colMedicamentos reject: [ :unMedicamento | unMedicamento
 ]
 
 { #category : 'accessing' }
+Veterinaria >> getColClientes [
+	^ colClientes
+]
+
+{ #category : 'accessing' }
+Veterinaria >> getColDiagnosticos [
+^ colDiagnosticos 
+]
+
+{ #category : 'accessing' }
+Veterinaria >> getColFacturas [
+^ colFacturas 
+]
+
+{ #category : 'accessing' }
+Veterinaria >> getColMedicamentos [
+^ colMedicamentos 
+]
+
+{ #category : 'accessing' }
+Veterinaria >> getColTurnos [
+^ colTurnos 
+]
+
+{ #category : 'accessing' }
+Veterinaria >> getColVeterinarios [
+^ colVeterinarios 
+]
+
+{ #category : 'accessing' }
 Veterinaria >> getCuit [
 
 	^ cuit
@@ -134,7 +203,7 @@ Veterinaria >> historialClinicoDe:unaMascota [
 		colDiag := OrderedCollection new.
 		colDiag := colDiagnosticos select:[:unDiagnostico|unDiagnostico verificarDiagnosticoDe:unaMascota.].
 		colApli := unaMascota getColAplicaciones .
-		tupla := #(colDiag colApli).
+		tupla := Array with: colDiag with: colApli .
 	^tupla.
 ]
 
@@ -149,4 +218,18 @@ Veterinaria >> inicializarVeterinariaCon: unCuit [
 	colFacturas := OrderedCollection new.
 	colAplicaciones := OrderedCollection new.
 	colMedicamentos := OrderedCollection new.
+]
+
+{ #category : 'operations' }
+Veterinaria >> mascotasConVacunasVencidas [ 
+|colMascotasVacunasVencidas|
+		colMascotasVacunasVencidas := OrderedCollection new.
+		colClientes do: [ :unCliente | unCliente getColMascotas do: [ :unaMascota | (unaMascota tieneVacunaVencida) ifTrue: [ colMascotasVacunasVencidas add: unaMascota ] ] ].
+	^ colMascotasVacunasVencidas
+]
+
+{ #category : 'operations' }
+Veterinaria >> registrarAplicacion: unaAplicacion [
+	colAplicaciones add: unaAplicacion .
+	unaAplicacion getMascota agregarAplicacion: unaAplicacion .
 ]

@@ -7,6 +7,7 @@ Class {
 		'medicamento'
 	],
 	#classVars : [
+		'MontoMinimoParaDescuento',
 		'PorcentajeDescuento'
 	],
 	#category : 'TPO_POO_2026',
@@ -26,6 +27,7 @@ Farmacologico class >> crearCon: fecha yMotivo: unMotivo yEstado: unEstado yDosi
 Farmacologico class >> initialize [ 
 	super initialize.
 	PorcentajeDescuento := 0.10.
+	MontoMinimoParaDescuento := 40000.
 ]
 
 { #category : 'operations' }
@@ -34,11 +36,16 @@ Farmacologico >> calcularValorTratamiento [
 costoBase := super calcularValorTratamiento .
 precio := medicamento getPrecio .
 valorTratamiento := (precio * dosis) + costoBase .
-(valorTratamiento > 40000)ifTrue: [ 
+(valorTratamiento > MontoMinimoParaDescuento)ifTrue: [ 
 	descuento := valorTratamiento * PorcentajeDescuento .
 	valorTratamiento := valorTratamiento - descuento .
 ].
 ^ valorTratamiento 
+]
+
+{ #category : 'operations' }
+Farmacologico >> descontarStock [
+medicamento actualizarStock: dosis.
 ]
 
 { #category : 'accessing' }
@@ -86,9 +93,9 @@ Farmacologico >> inicializarTratFarmacologico:unaDosis frecuencia:unaFrecuencia 
 { #category : 'operations' }
 Farmacologico >> irAVerificarStock [
 	|hayStock |
-		hayStock := medicamento verificarStock.
-		(hayStock & (dosis <= medicamento getStock)) ifTrue:[medicamento actualizarStock:dosis] ifFalse:[hayStock := false.].
-	^hayStock.
+		hayStock := (dosis <= medicamento getStock).
+		^ hayStock 
+		
 
 
 ]

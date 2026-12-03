@@ -23,6 +23,11 @@ unaMascota inicializarConId: unId yNombre: unNombre yEspecie: unaEspecie yRaza: 
 ^ unaMascota 
 ]
 
+{ #category : 'accessing' }
+Mascota >> agregarAplicacion: unaAplicacion [
+colAplicaciones add: unaAplicacion .
+]
+
 { #category : 'aplicacion' }
 Mascota >> filtrarFechaReciente: colAplicacionVacuna [
 	| fechaABuscar unaAplicacion unaFecha |
@@ -124,6 +129,18 @@ Mascota >> setPeso: anObject [
 Mascota >> setRaza: anObject [
 
 	raza := anObject
+]
+
+{ #category : 'aplicacion' }
+Mascota >> tieneVacunaVencida [
+|vencida unaVacuna ultimaApli|
+		vencida := false.
+		colAplicaciones do: [ :unaApli | unaVacuna := unaApli getVacuna.
+			ultimaApli := self ultimaAplicacionDe: unaVacuna.
+			(ultimaApli verificarVigenciaAplicacion: unaVacuna getMesesVigencia) ifFalse: [ vencida := true ].
+		].
+	^ vencida
+
 ]
 
 { #category : 'aplicacion' }

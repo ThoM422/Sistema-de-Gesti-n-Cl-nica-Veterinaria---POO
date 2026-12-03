@@ -27,6 +27,36 @@ Factura >> agregarPago: unPago [
 	colPagos add:unPago.
 ]
 
+{ #category : 'accessing' }
+Factura >> getCliente [ 
+^ cliente 
+]
+
+{ #category : 'accessing' }
+Factura >> getColPagos [
+^ colPagos 
+]
+
+{ #category : 'accessing' }
+Factura >> getDiagnostico [
+^ diagnostico 
+]
+
+{ #category : 'accessing' }
+Factura >> getEstadoPago [
+^ estadoPago 
+]
+
+{ #category : 'accessing' }
+Factura >> getFecha [
+^ fecha 
+]
+
+{ #category : 'accessing' }
+Factura >> getMontoTotal [
+^ montoTotal
+]
+
 { #category : 'initialize' }
 Factura >> inicializarFacturaCon:unaFecha diagnostico:unDiag montoTotal:unMonto cuitVet:cuit estadoPago:unEstadoPago cliente:unCliente [ 
 	fecha := unaFecha.
@@ -42,7 +72,7 @@ Factura >> inicializarFacturaCon:unaFecha diagnostico:unDiag montoTotal:unMonto 
 Factura >> obtenerPago [
 	|sumaPagos|
 		sumaPagos := 0.
-		colPagos do:[:pago|sumaPagos := sumaPagos+pago getMonto].
+		colPagos do:[:pago|sumaPagos := sumaPagos+pago obtenerMontoPago].
 	^sumaPagos.
 ]
 

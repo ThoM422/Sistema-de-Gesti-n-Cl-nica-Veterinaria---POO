@@ -75,3 +75,13 @@ medico := unMedico .
 Aplicacion >> setVacuna: unaVacuna [
 vacuna := unaVacuna .
 ]
+
+{ #category : 'operations' }
+Aplicacion >> verificarVigenciaAplicacion: mesesVigencia [
+|hoy mesesTranscurridos|
+	hoy := Date today.
+	mesesTranscurridos := ((hoy year - fecha year) * 12) + (hoy monthIndex - fecha monthIndex).
+	(hoy dayOfMonth < fecha dayOfMonth) ifTrue: [ mesesTranscurridos := mesesTranscurridos - 1 ].
+	^ mesesTranscurridos < mesesVigencia
+
+]

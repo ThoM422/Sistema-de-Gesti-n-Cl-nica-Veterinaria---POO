@@ -22,6 +22,31 @@ unTurno inicializarConFecha: unaFecha yHora: unaHora yEstado: unEstado yMotivo: 
 ^ unTurno 
 ]
 
+{ #category : 'aplicacion' }
+Turno >> esDeConsulta [
+^ self subclassResponsibility 
+]
+
+{ #category : 'aplicacion' }
+Turno >> esDelCliente: unNroDocumento [
+^ cliente equals: unNroDocumento 
+]
+
+{ #category : 'aplicacion' }
+Turno >> estaAusente [
+^ estado = 'Ausente'
+]
+
+{ #category : 'aplicacion' }
+Turno >> fechaFinPenalizacion: cantAusencias [
+^ self subclassResponsibility 
+]
+
+{ #category : 'aplicacion' }
+Turno >> fueAtendido [
+^ estado = 'Atendido'
+]
+
 { #category : 'accessing' }
 Turno >> getCliente [
 ^ cliente 
@@ -115,24 +140,8 @@ motivo := unMotivo .
 
 { #category : 'aplicacion' }
 Turno >> verifHorario: unaFecha yHora: unaHora [
-^ ((fecha = unaFecha) & (hora = unaHora))
+^ ((fecha = unaFecha) & (hora = unaHora) & (estado ~= 'Cancelado'))
 
-]
-
-{ #category : 'aplicacion' }
-Turno >> verifPenalizacion: nroAusencias [
-|dia mes anio|
-(nroAusencias >= 4) ifTrue: [  
-	dia := fecha dayOfMonth . 
-	mes := fecha monthIndex + 1 .
-	anio := fecha year .
-	
-	(mes > 12) ifTrue: [ 
-		mes := 1 .
-		anio := anio + 1 ].
-	
-	fecha := Date newDay: dia month: mes year: anio
-]
 ]
 
 { #category : 'aplicacion' }
@@ -160,4 +169,9 @@ Turno >> verificarMedico:nroDocMedico [
 		rta := false.
 		rta := medico equals:nroDocMedico.
 	^rta.
+]
+
+{ #category : 'aplicacion' }
+Turno >> verificarTratamientoAsociado [
+^ self subclassResponsibility 
 ]

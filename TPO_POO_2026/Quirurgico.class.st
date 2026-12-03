@@ -14,7 +14,7 @@ Class {
 	#package : 'TPO_POO_2026'
 }
 
-{ #category : 'class variables' }
+{ #category : 'initialize' }
 Quirurgico class >> TablaAnestesia [
 	TablaAnestesia := Dictionary new.
 	TablaAnestesia at: 'Local' put: 30000.
@@ -23,7 +23,7 @@ Quirurgico class >> TablaAnestesia [
 	
 ]
 
-{ #category : 'class variables' }
+{ #category : 'initialize' }
 Quirurgico class >> TablaRiesgo [ 
 	TablaRiesgo := Dictionary new.
 	TablaRiesgo at: '1' put: 0.10.
@@ -55,8 +55,8 @@ valorTratamiento := subtotal + aumento .
 { #category : 'operations' }
 Quirurgico >> esValido [ 
 	|tratamientoRegistrado diaHabil|
-		tratamientoRegistrado := true.
 		diaHabil := super esValido.
+		tratamientoRegistrado := diaHabil.
 		(diaHabil) ifTrue:[(nivelRiesgo='2') ifTrue:[ (tipoAnestesia='General') ifFalse:[tratamientoRegistrado := false.]]].
 	^tratamientoRegistrado.
 ]

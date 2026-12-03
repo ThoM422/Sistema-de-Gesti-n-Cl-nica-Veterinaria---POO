@@ -16,6 +16,18 @@ unTurnoTratamiento setTratamiento: unTratamiento .
 ^ unTurnoTratamiento 
 ]
 
+{ #category : 'aplicacion' }
+TurnoTratamiento >> esDeConsulta [
+	^ false
+]
+
+{ #category : 'aplicacion' }
+TurnoTratamiento >> fechaFinPenalizacion: cantAusencias [
+|cantDias|
+	cantDias := cantAusencias * 10 .
+	^ fecha addDays: cantDias
+]
+
 { #category : 'accessing' }
 TurnoTratamiento >> getTratamiento [
 ^ tratamiento 
@@ -35,4 +47,9 @@ rtaVerifTrat := tratamiento verificarTratamiento .
 	fecha := fecha addDays: cantDias .
 ].
 
+]
+
+{ #category : 'aplicacion' }
+TurnoTratamiento >> verificarTratamientoAsociado [
+	^ tratamiento verificarTratamiento
 ]

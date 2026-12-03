@@ -106,7 +106,7 @@ Diagnostico >> mascota: anObject [
 Diagnostico >> registrarTratamiento:unTratamiento [
 	|sePudo|
 		sePudo := unTratamiento esValido.
-		(sePudo) ifTrue:[colTratamientos add:unTratamiento].
+		(sePudo) ifTrue:[colTratamientos add:unTratamiento. unTratamiento descontarStock].
 	^sePudo.
 ]
 

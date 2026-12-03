@@ -21,7 +21,7 @@ Tratamiento class >> crearCon:unaFecha motivo:unMotivo estado:unEstado [
 	^unTratamiento.
 ]
 
-{ #category : 'initialization' }
+{ #category : 'initialize' }
 Tratamiento class >> iniciar [
 	CostoBase := 5000.
 ]

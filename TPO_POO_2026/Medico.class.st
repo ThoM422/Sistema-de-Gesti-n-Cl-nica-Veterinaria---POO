@@ -30,6 +30,11 @@ Medico >> equals:nroDocMedico [
 ]
 
 { #category : 'accessing' }
+Medico >> getColMatriculas [
+^ colMatriculas 
+]
+
+{ #category : 'accessing' }
 Medico >> getCuil [
 ^ cuil 
 ]
