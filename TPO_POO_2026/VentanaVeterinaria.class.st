@@ -415,7 +415,8 @@ VentanaVeterinaria >> armarPanelClientes [
 
 { #category : 'initialization' }
 VentanaVeterinaria >> armarPanelResultados [
-	panelResultados := self crearPanel: 'Resultados' en: 296 @ 312 extent: 632 @ 296
+	panelResultados := self crearPanel: 'Resultados' en: 296 @ 312 extent: 632 @ 296.
+	self agregarBoton: 'Limpiar' en: 820 @ 316 ancho: 100 alto: 22 accion: [ self mostrar: 'Resultados' lineas: OrderedCollection new ]
 ]
 
 { #category : 'initialization' }
@@ -530,17 +531,19 @@ VentanaVeterinaria >> initialize [
 VentanaVeterinaria >> llenarPanel: unPanel con: unasLineas desde: unY maximo: unMaximo ancho: unAncho [
 
 	| visibles |
-	unPanel submorphs allButFirst do: [ :unMorph | unMorph delete ].
+	unPanel submorphs allButFirst do: [ :unMorph | unPanel removeMorph: unMorph ].
+	unPanel changed.
 	visibles := unasLineas asOrderedCollection.
 	visibles size > unMaximo ifTrue: [
 		visibles := (visibles first: unMaximo - 1) asOrderedCollection.
 		visibles add: '... (hay mas lineas; refine la consulta)' ].
-	visibles doWithIndex: [ :texto :indice |
+		visibles doWithIndex: [ :texto :indice |
 		| linea |
 		linea := StringMorph contents: (self recortar: texto a: unAncho).
 		linea color: (Color r: 0.9 g: 0.92 b: 0.96).
 		linea position: unPanel position + (10 @ (unY + ((indice - 1) * 17))).
-		unPanel addMorph: linea ]
+		unPanel addMorph: linea ].
+		unPanel changed
 ]
 
 { #category : 'vista' }
