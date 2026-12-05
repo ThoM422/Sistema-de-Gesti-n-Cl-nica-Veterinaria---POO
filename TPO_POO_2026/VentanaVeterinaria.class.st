@@ -373,6 +373,12 @@ VentanaVeterinaria >> agregarEtiqueta: unTexto en: unPunto color: unColor [
 	^ etiqueta
 ]
 
+{ #category : 'vista' }
+VentanaVeterinaria >> allowsSubmorphDrag [
+
+	^ false
+]
+
 { #category : 'initialization' }
 VentanaVeterinaria >> armarBotones [
 	| x0 ancho paso |
@@ -531,7 +537,7 @@ VentanaVeterinaria >> initialize [
 VentanaVeterinaria >> llenarPanel: unPanel con: unasLineas desde: unY maximo: unMaximo ancho: unAncho [
 
 	| visibles |
-	unPanel submorphs allButFirst do: [ :unMorph | unPanel removeMorph: unMorph ].
+	unPanel submorphs allButLast do: [ :unMorph | unPanel removeMorph: unMorph ].
 	unPanel changed.
 	visibles := unasLineas asOrderedCollection.
 	visibles size > unMaximo ifTrue: [
@@ -549,7 +555,7 @@ VentanaVeterinaria >> llenarPanel: unPanel con: unasLineas desde: unY maximo: un
 { #category : 'vista' }
 VentanaVeterinaria >> mostrar: unTitulo lineas: unasLineas [
 
-	panelResultados submorphs first contents: unTitulo.
+	panelResultados submorphs last contents: unTitulo.
 	self llenarPanel: panelResultados con: unasLineas desde: 30 maximo: 15 ancho: 88
 ]
 
