@@ -13,5 +13,5 @@ Class {
 ManifestTPOPOO2026 class >> ruleCollectionProtocolRuleV1FalsePositive [
 
 	<ignoreForCoverage>
-	^ #(#(#(#RGMethodDefinition #(#Veterinaria #mascotasConVacunasVencidas #false)) #'2026-12-03T02:24:20.556-03:00') )
+	^ #(#(#(#RGMethodDefinition #(#Veterinaria #mascotasConVacunasVencidas #false)) #'2026-12-03T02:24:20.556-03:00') #(#(#RGMethodDefinition #(#Veterinaria #tratamientosRealizadosPor: #false)) #'2026-12-04T22:34:22.714-03:00') #(#(#RGMethodDefinition #(#Veterinaria #tratamientosPendientesDe: #false)) #'2026-12-04T22:36:40.205-03:00') )
 ]
