@@ -355,7 +355,7 @@ VentanaVeterinaria >> agregarBoton: unTexto en: unPunto ancho: unAncho alto: unA
 	| boton |
 	boton := BotonAccionVet new.
 	boton label: unTexto.
-	boton color: (Color r: 0.78 g: 0.88 b: 1.0).
+	boton color: (Color r: 0.6 g: 0.75 b: 0.95).
 	boton mouseAction: unBloque.
 	boton position: self position + unPunto.
 	boton extent: unAncho @ unAlto.
@@ -379,25 +379,25 @@ VentanaVeterinaria >> armarBotones [
 	x0 := 296.
 	ancho := 152.
 	paso := 160.
-	self agregarEtiqueta: 'Registro' en: x0 @ 52 color: Color darkGray.
+	self agregarEtiqueta: 'Registro' en: x0 @ 52 color: Color lightGray.
 	self agregarBoton: 'Nuevo cliente' en: x0 @ 70 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionNuevoCliente ] ].
 	self agregarBoton: 'Nueva mascota' en: (x0 + paso) @ 70 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionNuevaMascota ] ].
 	self agregarBoton: 'Nuevo diagnostico' en: (x0 + (2 * paso)) @ 70 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionNuevoDiagnostico ] ].
 	self agregarBoton: 'Asignar tratamiento' en: (x0 + (3 * paso)) @ 70 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionAsignarTratamiento ] ].
 
-	self agregarEtiqueta: 'Facturacion y pagos' en: x0 @ 106 color: Color darkGray.
+	self agregarEtiqueta: 'Facturacion y pagos' en: x0 @ 106 color: Color lightGray.
 	self agregarBoton: 'Facturar diagnostico' en: x0 @ 124 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionFacturar ] ].
 	self agregarBoton: 'Registrar pago' en: (x0 + paso) @ 124 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionRegistrarPago ] ].
 	self agregarBoton: 'Facturas pendientes' en: (x0 + (2 * paso)) @ 124 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionFacturasPendientes ] ].
 	self agregarBoton: 'Recaudacion' en: (x0 + (3 * paso)) @ 124 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionRecaudacion ] ].
 
-	self agregarEtiqueta: 'Consultas' en: x0 @ 160 color: Color darkGray.
+	self agregarEtiqueta: 'Consultas' en: x0 @ 160 color: Color lightGray.
 	self agregarBoton: 'Historial clinico' en: x0 @ 178 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionHistorialClinico ] ].
 	self agregarBoton: 'Tratam. de veterinario' en: (x0 + paso) @ 178 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionTratamientosDeVeterinario ] ].
 	self agregarBoton: 'Medicam. faltantes' en: (x0 + (2 * paso)) @ 178 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionFaltantes ] ].
 	self agregarBoton: 'Vacunas vencidas' en: (x0 + (3 * paso)) @ 178 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionVacunasVencidas ] ].
 
-	self agregarEtiqueta: 'Turnos' en: x0 @ 214 color: Color darkGray.
+	self agregarEtiqueta: 'Turnos' en: x0 @ 214 color: Color lightGray.
 	self agregarBoton: 'Solicitar turno' en: x0 @ 232 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionSolicitarTurno ] ].
 	self agregarBoton: 'Cancelar turno' en: (x0 + paso) @ 232 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionCancelarTurno ] ].
 	self agregarBoton: 'Registrar atencion' en: (x0 + (2 * paso)) @ 232 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionRegistrarAtencion ] ].
@@ -421,16 +421,16 @@ VentanaVeterinaria >> armarPanelResultados [
 { #category : 'initialization' }
 VentanaVeterinaria >> armarTitulo [
 	| caja |
-	self agregarEtiqueta: 'Clinica Veterinaria - Sistema de Gestion' en: 16 @ 14 color: (Color r: 0.1 g: 0.2 b: 0.45).
+	self agregarEtiqueta: 'Clinica Veterinaria - Sistema de Gestion' en: 16 @ 14 color: (Color r: 0.55 g: 0.75 b: 1.0).
 	caja := BorderedMorph new.
-	caja color: Color white.
+	caja color: (Color r: 0.17 g: 0.2 b: 0.26).
 	caja borderWidth: 2.
-	caja borderColor: (Color r: 0.2 g: 0.5 b: 0.3).
+	caja borderColor: (Color r: 0.3 g: 0.8 b: 0.5).
 	caja position: self position + (690 @ 8).
 	caja extent: 236 @ 34.
 	self addMorph: caja.
 	etiquetaMascotas := StringMorph contents: 'Mascotas registradas: 0'.
-	etiquetaMascotas color: (Color r: 0.1 g: 0.4 b: 0.2).
+	etiquetaMascotas color: (Color r: 0.5 g: 0.95 b: 0.65).
 	etiquetaMascotas position: caja position + (14 @ 9).
 	caja addMorph: etiquetaMascotas
 ]
@@ -445,14 +445,14 @@ VentanaVeterinaria >> crearPanel: unTitulo en: unPunto extent: unExtent [
 
 	| panel titulo |
 	panel := BorderedMorph new.
-	panel color: Color white.
+	panel color: (Color r: 0.17 g: 0.2 b: 0.26).
 	panel borderWidth: 1.
-	panel borderColor: Color gray.
+	panel borderColor: (Color r: 0.35 g: 0.4 b: 0.5).
 	panel position: self position + unPunto.
 	panel extent: unExtent.
 	self addMorph: panel.
 	titulo := StringMorph contents: unTitulo.
-	titulo color: (Color r: 0.1 g: 0.2 b: 0.45).
+	titulo color: (Color r: 0.55 g: 0.75 b: 1.0).
 	titulo position: panel position + (10 @ 6).
 	panel addMorph: titulo.
 	^ panel
@@ -513,9 +513,9 @@ VentanaVeterinaria >> initialize [
 	super initialize.
 	CargadorDatosPrueba inicializarTablas.
 	clinica := Veterinaria crearVeterinaria: '30-5548776-5'.
-	self color: (Color r: 0.93 g: 0.96 b: 1.0).
+	self color: (Color r: 0.11 g: 0.13 b: 0.17).
 	self borderWidth: 2.
-	self borderColor: (Color r: 0.2 g: 0.3 b: 0.5).
+	self borderColor: (Color r: 0.35 g: 0.5 b: 0.8).
 	self position: 40 @ 40.
 	self extent: 940 @ 620.
 	self armarTitulo.
@@ -538,7 +538,7 @@ VentanaVeterinaria >> llenarPanel: unPanel con: unasLineas desde: unY maximo: un
 	visibles doWithIndex: [ :texto :indice |
 		| linea |
 		linea := StringMorph contents: (self recortar: texto a: unAncho).
-		linea color: Color black.
+		linea color: (Color r: 0.9 g: 0.92 b: 0.96).
 		linea position: unPanel position + (10 @ (unY + ((indice - 1) * 17))).
 		unPanel addMorph: linea ]
 ]
