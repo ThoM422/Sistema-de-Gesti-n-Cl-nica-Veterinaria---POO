@@ -220,6 +220,46 @@ VentanaVeterinaria >> accionNuevoDiagnostico [
 	self mostrar: 'Diagnostico registrado' lineas: (OrderedCollection with: 'Dx ', unDiagnostico getId asString, ' - ', unaMascota getNombre asString, ' - ', descripcion)
 ]
 
+{ #category : 'acciones registro' }
+VentanaVeterinaria >> accionNuevoVeterinario [
+	| documento nombre apellido domicilio fechaNac cuil unMedico nroMatricula colegio fechaInscr vigencia tipo unaMatricula |
+	documento := self pedir: 'Documento del veterinario'.
+	documento ifNil: [ ^ self ].
+	(clinica buscarMedicoPorDocumento: documento) ifNotNil: [ ^ self avisar: 'Ya existe un veterinario con ese documento.' ].
+	nombre := self pedir: 'Nombre'.
+	nombre ifNil: [ ^ self ].
+	apellido := self pedir: 'Apellido'.
+	apellido ifNil: [ ^ self ].
+	domicilio := self pedir: 'Domicilio'.
+	domicilio ifNil: [ ^ self ].
+	fechaNac := self pedirFecha: 'Fecha de nacimiento'.
+	fechaNac ifNil: [ ^ self ].
+	cuil := self pedir: 'CUIL'.
+	cuil ifNil: [ ^ self ].
+	nroMatricula := self pedir: 'Numero de matricula'.
+	nroMatricula ifNil: [ ^ self ].
+	colegio := self pedir: 'Colegio emisor'.
+	colegio ifNil: [ ^ self ].
+	fechaInscr := self pedirFecha: 'Fecha de inscripcion de matricula'.
+	fechaInscr ifNil: [ ^ self ].
+	vigencia := self pedir: 'Vigencia de matricula' inicial: 'Vigente'.
+	vigencia ifNil: [ ^ self ].
+	tipo := self pedir: 'Tipo de matricula' inicial: 'Nacional'.
+	tipo ifNil: [ ^ self ].
+
+	unMedico := Medico crearConDocumento: documento yNombre: nombre yApellido: apellido yDomicilio: domicilio yFechaNac: fechaNac yCuil: cuil.
+	unaMatricula := Matricula crearConNro: nroMatricula yColegio: colegio yFechaInscr: fechaInscr yVigencia: vigencia yTipo: tipo.
+	unMedico agregarMatricula: unaMatricula.
+
+	(clinica registrarNuevoMedico: unMedico)
+		ifTrue: [
+			self mostrar: 'Veterinario registrado' lineas: (OrderedCollection
+				with: 'Dr/a. ', apellido, ', ', nombre, ' (DNI: ', documento, ' | CUIL: ', cuil, ')'
+				with: 'Matricula: ', nroMatricula, ' - ', colegio, ' (', tipo, ', ', vigencia, ')') ]
+		ifFalse: [ self avisar: 'No se pudo registrar el veterinario.' ]
+
+]
+
 { #category : 'acciones facturacion' }
 VentanaVeterinaria >> accionRecaudacion [
 	| desde hasta total |
@@ -390,26 +430,27 @@ VentanaVeterinaria >> armarBotones [
 	self agregarBoton: 'Nueva mascota' en: (x0 + paso) @ 70 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionNuevaMascota ] ].
 	self agregarBoton: 'Nuevo diagnostico' en: (x0 + (2 * paso)) @ 70 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionNuevoDiagnostico ] ].
 	self agregarBoton: 'Asignar tratamiento' en: (x0 + (3 * paso)) @ 70 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionAsignarTratamiento ] ].
+	self agregarBoton: 'Nuevo veterinario' en: x0 @ 104 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionNuevoVeterinario ] ].
 
-	self agregarEtiqueta: 'Facturacion y pagos' en: x0 @ 106 color: Color lightGray.
-	self agregarBoton: 'Facturar diagnostico' en: x0 @ 124 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionFacturar ] ].
-	self agregarBoton: 'Registrar pago' en: (x0 + paso) @ 124 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionRegistrarPago ] ].
-	self agregarBoton: 'Facturas pendientes' en: (x0 + (2 * paso)) @ 124 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionFacturasPendientes ] ].
-	self agregarBoton: 'Recaudacion' en: (x0 + (3 * paso)) @ 124 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionRecaudacion ] ].
+	self agregarEtiqueta: 'Facturacion y pagos' en: x0 @ 140 color: Color lightGray.
+	self agregarBoton: 'Facturar diagnostico' en: x0 @ 158 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionFacturar ] ].
+	self agregarBoton: 'Registrar pago' en: (x0 + paso) @ 158 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionRegistrarPago ] ].
+	self agregarBoton: 'Facturas pendientes' en: (x0 + (2 * paso)) @ 158 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionFacturasPendientes ] ].
+	self agregarBoton: 'Recaudacion' en: (x0 + (3 * paso)) @ 158 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionRecaudacion ] ].
 
-	self agregarEtiqueta: 'Consultas' en: x0 @ 160 color: Color lightGray.
-	self agregarBoton: 'Historial clinico' en: x0 @ 178 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionHistorialClinico ] ].
-	self agregarBoton: 'Tratam. de veterinario' en: (x0 + paso) @ 178 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionTratamientosDeVeterinario ] ].
-	self agregarBoton: 'Medicam. faltantes' en: (x0 + (2 * paso)) @ 178 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionFaltantes ] ].
-	self agregarBoton: 'Vacunas vencidas' en: (x0 + (3 * paso)) @ 178 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionVacunasVencidas ] ].
+	self agregarEtiqueta: 'Consultas' en: x0 @ 194 color: Color lightGray.
+	self agregarBoton: 'Historial clinico' en: x0 @ 212 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionHistorialClinico ] ].
+	self agregarBoton: 'Tratam. de veterinario' en: (x0 + paso) @ 212 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionTratamientosDeVeterinario ] ].
+	self agregarBoton: 'Medicam. faltantes' en: (x0 + (2 * paso)) @ 212 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionFaltantes ] ].
+	self agregarBoton: 'Vacunas vencidas' en: (x0 + (3 * paso)) @ 212 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionVacunasVencidas ] ].
 
-	self agregarEtiqueta: 'Turnos' en: x0 @ 214 color: Color lightGray.
-	self agregarBoton: 'Solicitar turno' en: x0 @ 232 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionSolicitarTurno ] ].
-	self agregarBoton: 'Cancelar turno' en: (x0 + paso) @ 232 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionCancelarTurno ] ].
-	self agregarBoton: 'Registrar atencion' en: (x0 + (2 * paso)) @ 232 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionRegistrarAtencion ] ].
-	self agregarBoton: 'Turnos de una fecha' en: (x0 + (3 * paso)) @ 232 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionTurnosDeFecha ] ].
-	self agregarBoton: 'Historial de turnos' en: x0 @ 266 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionHistorialTurnos ] ].
-	self agregarBoton: 'Turnos cancelados' en: (x0 + paso) @ 266 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionTurnosCancelados ] ]
+	self agregarEtiqueta: 'Turnos' en: x0 @ 248 color: Color lightGray.
+	self agregarBoton: 'Solicitar turno' en: x0 @ 266 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionSolicitarTurno ] ].
+	self agregarBoton: 'Cancelar turno' en: (x0 + paso) @ 266 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionCancelarTurno ] ].
+	self agregarBoton: 'Registrar atencion' en: (x0 + (2 * paso)) @ 266 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionRegistrarAtencion ] ].
+	self agregarBoton: 'Turnos de una fecha' en: (x0 + (3 * paso)) @ 266 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionTurnosDeFecha ] ].
+	self agregarBoton: 'Historial de turnos' en: x0 @ 300 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionHistorialTurnos ] ].
+	self agregarBoton: 'Turnos cancelados' en: (x0 + paso) @ 300 ancho: ancho alto: 28 accion: [ self ejecutar: [ self accionTurnosCancelados ] ]
 ]
 
 { #category : 'initialization' }
@@ -421,8 +462,8 @@ VentanaVeterinaria >> armarPanelClientes [
 
 { #category : 'initialization' }
 VentanaVeterinaria >> armarPanelResultados [
-	panelResultados := self crearPanel: 'Resultados' en: 296 @ 312 extent: 632 @ 296.
-	self agregarBoton: 'Limpiar' en: 820 @ 316 ancho: 100 alto: 22 accion: [ self mostrar: 'Resultados' lineas: OrderedCollection new ]
+	panelResultados := self crearPanel: 'Resultados' en: 296 @ 338 extent: 632 @ 270.
+	self agregarBoton: 'Limpiar' en: 820 @ 342 ancho: 100 alto: 22 accion: [ self mostrar: 'Resultados' lineas: OrderedCollection new ]
 ]
 
 { #category : 'initialization' }

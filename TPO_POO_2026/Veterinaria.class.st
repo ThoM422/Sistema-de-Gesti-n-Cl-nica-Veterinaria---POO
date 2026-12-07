@@ -98,6 +98,11 @@ Veterinaria >> buscarClientePorDocumento: unNroDocumento [
 ]
 
 { #category : 'interface' }
+Veterinaria >> buscarMedicoPorDocumento: unNroDocumento [
+	^colVeterinarios detect: [: unMedico | unMedico equals: unNroDocumento ] ifNone: [ nil ].
+]
+
+{ #category : 'interface' }
 Veterinaria >> cancelarTurno: unTurno [
 | sePudo |
 sePudo := false.
@@ -345,6 +350,14 @@ self notificarCambio
 Veterinaria >> registrarMascota: unaMascota de: unCliente [
 unCliente agregarMascota: unaMascota .
 self notificarCambio 
+]
+
+{ #category : 'interface' }
+Veterinaria >> registrarNuevoMedico: unMedico [
+	|sePudo|
+		sePudo := false.
+		(self buscarMedicoPorDocumento: unMedico getNroDocumento) ifNil:[self agregarMedico: unMedico. sePudo := true. self notificarCambio].
+	^sePudo.
 ]
 
 { #category : 'interface' }
