@@ -70,24 +70,22 @@ Factura >> inicializarFacturaCon:unaFecha diagnostico:unDiag montoTotal:unMonto 
 
 { #category : 'operations' }
 Factura >> obtenerPago [
-	|sumaPagos|
-		sumaPagos := 0.
-		colPagos do:[:pago|sumaPagos := sumaPagos+pago obtenerMontoPago].
-	^sumaPagos.
+	^ colPagos inject: 0 into: [ :suma :unPago | suma + unPago getMonto ]
 ]
 
 { #category : 'operations' }
-Factura >> registrarPago:unPago [
-	|verifRegistro sumaPagos montoConRecargo montoAPagar|
-		verifRegistro := false.
-		(estadoPago = 'Pendiente') ifTrue:[
-			sumaPagos := self obtenerPago.
-			montoConRecargo := unPago obtenerMontoPago.
-			montoAPagar := montoTotal - sumaPagos.
-			(montoAPagar>montoConRecargo) ifTrue:[colPagos add:unPago] ifFalse:[colPagos add:unPago. estadoPago := 'Pagado'].
-			verifRegistro := true.
-			].
-		^verifRegistro.
+Factura >> registrarPago: unPago [
+	| verifRegistro sumaPagos montoPago montoAPagar |
+	verifRegistro := false.
+	(estadoPago = 'Pendiente') ifTrue: [
+		sumaPagos := self obtenerPago.
+		montoPago := unPago getMonto.
+		montoAPagar := montoTotal - sumaPagos.
+		(montoPago <= montoAPagar) ifTrue: [
+			colPagos add: unPago.
+			(montoPago = montoAPagar) ifTrue: [ estadoPago := 'Pagado' ].
+			verifRegistro := true ] ].
+	^ verifRegistro
 ]
 
 { #category : 'operations' }
