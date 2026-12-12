@@ -153,7 +153,7 @@ Mascota >> ultimaAplicacionDe:unaVacuna [
 
 { #category : 'aplicacion' }
 Mascota >> verificarMascota: unaMascota [
-|unId|
-unId := unaMascota getId .
-^ (id = unId)
+	|unId|
+		unId := unaMascota getId .
+	^(id = unId).
 ]
