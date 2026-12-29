@@ -109,6 +109,7 @@ El sistema fue sometido a un plan de pruebas funcionales y exploratorias estruct
 ├── TPO_POO_2026/           # Código fuente en formato Tonel (Modelo, Datos de Prueba e Interfaz Morphic)
 ├── .project                # Metadatos de proyecto para carga directa desde Pharo Iceberg
 ├── .properties             # Configuración de formato Tonel
+├── docs/                   # Diagrama de clases del dominio y diagramas de secuencia.
 └── README.md               # Documentación principal del proyecto
 ```
 
